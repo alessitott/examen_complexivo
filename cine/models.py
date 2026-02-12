@@ -19,7 +19,7 @@ class Reservation(models.Model):
     #color = models.CharField(max_length=60, blank=True, default="")
     #creado_en = models.DateTimeField(auto_now_add=True)
     
-    show_id = models.ForeignKey(Shows,on_delete=models.PROTECT, related_name="reservations" )
+    show_id = models.ForeignKey(Shows,on_delete=models.PROTECT, related_name="movie_titles" )
     customer_name = models.CharField(max_length=120)
     seats= models.IntegerField() 
     class Status(models.TextChoices):
@@ -27,14 +27,13 @@ class Reservation(models.Model):
         CONFIRMED = "confirmado", "Confirmado"
         CANCELLED = "cancelado", "Cancelado"
 
-    estado = models.CharField(
+    status = models.CharField(
         max_length=20,
         choices=Status.choices,
         default=Status.RESERVED
     )
-    status= models.CharField(max_length=20 )
     created_at= models.DateTimeField(auto_now_add=True)
 
 
     def __str__(self):
-        return f"{self.show_id.id} ({self.customer_name})"
+        return f"{self.show_id.movie_title} ({self.customer_name})"
